@@ -274,41 +274,119 @@
       margin-inline: calc(50% - min(50vw - 1rem, 26rem));
     }
 
-    .projects {
-      list-style: none;
-      margin: 2.4rem 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem 1.5rem;
+    .pp-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem clamp(.9rem, 5vw - 1rem, 3rem);
+      margin-top: 2rem;
     }
-    .projects li {
+    .pp-open {
+      display: block;
+      width: 6.4rem;
+      height: 6.4rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transition: transform .25s ease;
+    }
+    .pp-open img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pp-doc {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 3.6rem 1.5rem 1.5rem;
+      outline: none;
+    }
+    .pp-doc img + img { margin-top: 2rem; }
+    .pp-doc img {
+      display: block;
+      width: var(--w, 100%);
+      height: auto;
+      margin-inline: auto;
+    }
+    .pp-open:hover,
+    .pp-open:focus-visible {
+      transform: translateY(-.3rem) rotate(-4deg);
+    }
+
+    .pp {
+      width: min(92vw, max(50vw, 34rem));
+      height: min(80vh, 48rem);
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      border-radius: 1.4rem;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1rem 3rem rgb(74 67 65 / .18);
+      overflow: hidden;
+    }
+    .pp[open] {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      line-height: 1.6;
     }
-    .projects li::before {
-      content: "";
-      width: 3.4rem;
-      height: 3.4rem;
-      margin-bottom: .9rem;
-      border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%;
-      background: var(--dot);
-      -webkit-mask: var(--pencil-grain);
-      mask: var(--pencil-grain);
+    .pp::backdrop {
+      background: rgb(255 255 255 / .6);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
     }
-    .projects li:nth-child(3n+1) { --dot: var(--pink); }
-    .projects li:nth-child(3n+2) { --dot: var(--blue); }
-    .projects li:nth-child(3n) { --dot: var(--peach); }
-    .projects b {
+    html:has(.pp[open]) { overflow: hidden; }
+    .pp-close {
+      position: absolute;
+      top: .7rem;
+      right: .8rem;
+      z-index: 1;
+      width: 2.4rem;
+      height: 2.4rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
       font-family: var(--hand);
-      font-size: 1.2rem;
-      font-weight: 400;
+      font-size: 1.7rem;
+      line-height: 1;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .2s ease;
     }
-    .projects span {
-      color: var(--ink-soft);
-      font-size: .95rem;
+    .pp-close:hover,
+    .pp-close:focus-visible { background: var(--yellow); }
+    .pp-scatter {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 3.6rem max(1.5rem, 50% - 17rem) 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-content: start;
+      justify-items: center;
+      gap: 2.8rem 1rem;
+      outline: none;
+    }
+    .pp-scatter img {
+      width: min(100%, 6.4rem);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+      transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+    }
+    @media (max-width: 30rem) {
+      .pp-open {
+        width: min(4.6rem, (100vw - 4.6rem) / 4);
+        height: min(4.6rem, (100vw - 4.6rem) / 4);
+      }
+      .pp-icons { gap: 1.5rem .8rem; }
+      .pp-doc { padding-inline: .8rem; }
+      .pp-scatter { padding-inline: .8rem; gap: 2rem .6rem; }
+      .pp-scatter img { width: min(100%, 4.2rem); }
     }
 
     .list {
@@ -477,10 +555,6 @@
       text-underline-offset: .3em;
     }
 
-    @media (max-width: 36rem) {
-      .projects { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 359px) {
       :root {
         --header-h: 4.6rem;
@@ -573,21 +647,19 @@
 
     <section id="projects" class="section">
       <h2 class="title">Projects</h2>
-      <div lang="en">
-        <p>Projects I've worked on will be gathered here, one by one.</p>
-        <ul class="projects">
-          <li><b>Star Friends</b><span>Two stars in party hats</span></li>
-          <li><b>Fruit Shop</b><span>A rosy-cheeked tangerine and tomato</span></li>
-          <li><b>Sweet Letter</b><span>A heart-sealed letter and a slice of cake</span></li>
-        </ul>
-      </div>
-      <div lang="ko">
-        <p>그동안 해온 프로젝트들을 하나씩 모아둘 예정이에요.</p>
-        <ul class="projects">
-          <li><b>별 친구들</b><span>고깔모자를 쓴 별 두 개</span></li>
-          <li><b>과일 가게</b><span>볼이 발그레한 귤과 토마토</span></li>
-          <li><b>달콤한 편지</b><span>하트 편지와 케이크 한 조각</span></li>
-        </ul>
+      <div class="pp-icons">
+        <button type="button" class="pp-open" data-open="pp2" aria-haspopup="dialog" aria-label="PP2">
+          <img src="PP2/8.png" width="308" height="282" alt="">
+        </button>
+        <button type="button" class="pp-open" data-open="typoem" aria-haspopup="dialog" aria-label="Typoem">
+          <img src="images/typoem.png" width="797" height="929" alt="">
+        </button>
+        <button type="button" class="pp-open" data-open="diary" aria-haspopup="dialog" aria-label="Diary">
+          <img src="images/web/moleskine2.png" width="400" height="517" alt="">
+        </button>
+        <button type="button" class="pp-open" data-open="charts" aria-haspopup="dialog" aria-label="Strength charts">
+          <img src="images/web/moleskine1.png" width="400" height="512" alt="">
+        </button>
       </div>
     </section>
 
@@ -607,6 +679,36 @@
     </section>
   </main>
 
+  <dialog id="pp2" class="pp" aria-label="PP2">
+    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <div class="pp-scatter" tabindex="-1" autofocus></div>
+  </dialog>
+
+  <dialog id="typoem" class="pp" aria-label="Typoem">
+    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <div class="pp-doc" tabindex="-1" autofocus>
+      <img src="images/program-web.jpg" width="2000" height="2970" loading="lazy" alt="Typoem exhibition program">
+    </div>
+  </dialog>
+
+  <dialog id="diary" class="pp" aria-label="Diary">
+    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <div class="pp-doc" tabindex="-1" autofocus>
+      <img src="images/web/mays.jpg" width="2000" height="1691" loading="lazy" alt="">
+      <img src="images/web/dalle.jpg" width="958" height="1438" style="--w: 78%" loading="lazy" alt="">
+    </div>
+  </dialog>
+
+  <dialog id="charts" class="pp" aria-label="Strength charts">
+    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <div class="pp-doc" tabindex="-1" autofocus>
+      <img src="images/web/chart1.png" width="2000" height="1162" loading="lazy" alt="">
+      <img src="images/web/chart2.png" width="2000" height="2043" style="--w: 78%" loading="lazy" alt="">
+      <img src="images/web/chart3.png" width="2000" height="1864" style="--w: 81%" loading="lazy" alt="">
+      <img src="images/web/chart4.png" width="2000" height="2356" style="--w: 75%" loading="lazy" alt="">
+    </div>
+  </dialog>
+
   <script>
     const langButtons = document.querySelectorAll('[data-set-lang]');
     const showLang = lang => {
@@ -615,6 +717,38 @@
     };
     langButtons.forEach(button => button.addEventListener('click', () => showLang(button.dataset.setLang)));
     showLang(document.documentElement.lang);
+
+    const pp = document.getElementById('pp2');
+    const ppScatter = pp.querySelector('.pp-scatter');
+    // GitHub Pages can't list a folder, so new PP2 images must be added here by number
+    const ppImages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
+    const fillPP = () => {
+      let seed = 7;
+      const rand = (min, max) => min + (max - min) * ((seed = seed * 16807 % 2147483647) / 2147483647);
+      const order = [...ppImages];
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(rand(0, i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      for (const n of order) {
+        const img = document.createElement('img');
+        img.src = `PP2/${n}.png`;
+        img.alt = '';
+        img.decoding = 'async';
+        img.style.cssText = `--r:${rand(-10, 10).toFixed(1)}deg;--x:${rand(-.5, .5).toFixed(2)}rem;--y:${rand(-.8, .8).toFixed(2)}rem`;
+        ppScatter.append(img);
+      }
+    };
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.open);
+      if (dialog === pp && !ppScatter.children.length) fillPP();
+      dialog.showModal();
+      dialog.querySelector('[autofocus]').scrollTop = 0;
+    }));
+    document.querySelectorAll('.pp').forEach(dialog => {
+      dialog.querySelector('.pp-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    });
   </script>
 </body>
 </html>
