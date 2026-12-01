@@ -188,7 +188,7 @@
 
     [href="#home"] { --c: var(--pink); }
     [href="#about"], #about { --c: var(--blue); }
-    [href="#projects"], #projects { --c: var(--yellow); }
+    [href="#cabinet"], #cabinet { --c: var(--yellow); }
     [href="#favorites"], #favorites { --c: var(--green); }
     [href="#bubbles"], #bubbles { --c: var(--lavender); }
     [href="#contact"], #contact { --c: var(--peach); }
@@ -275,16 +275,19 @@
     }
 
     .pp-icons {
+      --gap: clamp(.8rem, 3vw, 2rem);
+      /* sized so all five icons fit one row: (section width − side padding − 4 gaps) ÷ 5 */
+      --icon: min(6.4rem, (min(100vw, 42rem) - 2rem - 4 * var(--gap)) / 5);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 2rem clamp(.9rem, 5vw - 1rem, 3rem);
+      gap: 2rem var(--gap);
       margin-top: 2rem;
     }
     .pp-open {
       display: block;
-      width: 6.4rem;
-      height: 6.4rem;
+      width: var(--icon);
+      height: var(--icon);
       padding: 0;
       border: 0;
       background: none;
@@ -378,12 +381,55 @@
       object-fit: contain;
       transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
     }
+    .pp-flip {
+      position: absolute;
+      top: .8rem;
+      left: 50%;
+      z-index: 1;
+      translate: -50% 0;
+      padding: .35rem 1.1rem;
+      border: 0;
+      border-radius: 2rem;
+      background: var(--peach);
+      font-family: var(--hand);
+      font-size: 1.15rem;
+      line-height: 1.2;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .25s ease;
+    }
+    .pp-flip:hover,
+    .pp-flip:focus-visible { transform: rotate(-4deg) scale(1.05); }
+    .pp-flip:focus-visible {
+      outline: 2px dashed var(--ink-soft);
+      outline-offset: 3px;
+    }
+    .pp-flip[aria-pressed="true"] { background: var(--yellow); }
+    /* tangerine close to the photo backdrop, so leftover orange edges blend in */
+    #shells { background: #f4b37f; }
+    #shells .pp-flip { background: #fff; }
+    #shells .pp-flip[aria-pressed="true"] { background: var(--yellow); }
+    #shells .pp-scatter {
+      display: block;
+      container-type: inline-size;
+      padding: 5.2rem 1rem 1.5rem;
+    }
+    .shell-field {
+      position: relative;
+      width: 100%;
+      height: calc(var(--h) * 100cqi);
+    }
+    .shell {
+      position: absolute;
+      left: calc(var(--px) * 100%);
+      top: calc(var(--py) * 100cqi);
+      width: min(5rem, 15cqi);
+      translate: -50% -50%;
+      transition: transform .22s ease-in;
+    }
+    .pp-scatter .shell img { width: 100%; }
+    .shell.turning { transform: rotateY(90deg); }
     @media (max-width: 30rem) {
-      .pp-open {
-        width: min(4.6rem, (100vw - 4.6rem) / 4);
-        height: min(4.6rem, (100vw - 4.6rem) / 4);
-      }
-      .pp-icons { gap: 1.5rem .8rem; }
       .pp-doc { padding-inline: .8rem; }
       .pp-scatter { padding-inline: .8rem; gap: 2rem .6rem; }
       .pp-scatter img { width: min(100%, 4.2rem); }
@@ -571,7 +617,9 @@
       .menu a::before,
       .lang-switch button::before,
       .links a span,
-      .links a::after { transition: none; }
+      .links a::after,
+      .shell,
+      .pp-flip { transition: none; }
       .inspo a { animation: none; }
     }
   </style>
@@ -587,7 +635,7 @@
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#favorites">Favorites</a>
-      <a href="#projects">Projects</a>
+      <a href="#cabinet">Cabinet</a>
       <a href="#bubbles">Bubbles</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -645,8 +693,8 @@
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2 class="title">Projects</h2>
+    <section id="cabinet" class="section">
+      <h2 class="title">Cabinet</h2>
       <div class="pp-icons">
         <button type="button" class="pp-open" data-open="pp2" aria-haspopup="dialog" aria-label="PP2">
           <img src="PP2/8.png" width="308" height="282" alt="">
@@ -659,6 +707,9 @@
         </button>
         <button type="button" class="pp-open" data-open="charts" aria-haspopup="dialog" aria-label="Strength charts">
           <img src="images/web/moleskine1.png" width="400" height="512" alt="">
+        </button>
+        <button type="button" class="pp-open" data-open="shells" aria-haspopup="dialog" aria-label="Shells">
+          <img src="images/shells/icon.webp" width="400" height="318" alt="">
         </button>
       </div>
     </section>
@@ -709,6 +760,12 @@
     </div>
   </dialog>
 
+  <dialog id="shells" class="pp" aria-label="Shells">
+    <button type="button" class="pp-flip" aria-pressed="false"><span lang="en">Flip</span><span lang="ko">뒤집기</span></button>
+    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <div class="pp-scatter" tabindex="-1" autofocus></div>
+  </dialog>
+
   <script>
     const langButtons = document.querySelectorAll('[data-set-lang]');
     const showLang = lang => {
@@ -739,9 +796,61 @@
         ppScatter.append(img);
       }
     };
+    const shells = document.getElementById('shells');
+    const shellScatter = shells.querySelector('.pp-scatter');
+    const flipButton = shells.querySelector('.pp-flip');
+    const SHELL_COUNT = 62;
+    const shellSrc = (n, back) => `images/shells/${n}${back ? '_back' : ''}.webp`;
+    const fillShells = () => {
+      let seed = 11;
+      const rand = (min, max) => min + (max - min) * ((seed = seed * 16807 % 2147483647) / 2147483647);
+      // loose staggered rows (5 / 4.5 per row) plus big random nudges, all in fractions of the field width
+      const field = document.createElement('div');
+      field.className = 'shell-field';
+      let bottom = 0;
+      for (let n = 1; n <= SHELL_COUNT; n++) {
+        const row = Math.floor((n - 1) / 5), col = (n - 1) % 5;
+        const px = Math.min(.92, Math.max(.08, (col + .5 + (row % 2 ? .45 : 0)) / 5.45 + rand(-.05, .05)));
+        const py = .09 + row * .16 + rand(-.045, .045);
+        bottom = Math.max(bottom, py);
+        const shell = document.createElement('span');
+        shell.className = 'shell';
+        shell.style.cssText = `--px:${px.toFixed(3)};--py:${py.toFixed(3)}`;
+        const img = document.createElement('img');
+        img.src = shellSrc(n, false);
+        img.alt = '';
+        img.decoding = 'async';
+        img.style.cssText = `--r:${rand(-28, 28).toFixed(1)}deg`;
+        shell.append(img);
+        field.append(shell);
+        new Image().src = shellSrc(n, true);
+      }
+      field.style.setProperty('--h', (bottom + .1).toFixed(3));
+      shellScatter.append(field);
+    };
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    flipButton.addEventListener('click', () => {
+      const back = flipButton.getAttribute('aria-pressed') !== 'true';
+      flipButton.setAttribute('aria-pressed', back);
+      shellScatter.querySelectorAll('.shell').forEach((shell, i) => {
+        const img = shell.firstChild;
+        const swap = () => {
+          img.src = shellSrc(i + 1, flipButton.getAttribute('aria-pressed') === 'true');
+          shell.classList.remove('turning');
+        };
+        if (reduceMotion.matches) return swap();
+        setTimeout(() => {
+          shell.classList.add('turning');
+          setTimeout(swap, 220);
+        }, Math.random() * 250);
+      });
+    });
+
+    const fillers = new Map([[pp, fillPP], [shells, fillShells]]);
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
       const dialog = document.getElementById(button.dataset.open);
-      if (dialog === pp && !ppScatter.children.length) fillPP();
+      const body = dialog.querySelector('[autofocus]');
+      if (fillers.has(dialog) && !body.children.length) fillers.get(dialog)();
       dialog.showModal();
       dialog.querySelector('[autofocus]').scrollTop = 0;
     }));
