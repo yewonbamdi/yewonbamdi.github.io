@@ -349,16 +349,23 @@
       z-index: 1;
       width: 2.4rem;
       height: 2.4rem;
+      display: grid;
+      place-items: center;
       padding: 0;
       border: 0;
       border-radius: 50%;
       background: #fff;
-      font-family: var(--hand);
-      font-size: 1.7rem;
-      line-height: 1;
       color: var(--ink);
       cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
       transition: background .2s ease;
+    }
+    .pp-close svg {
+      display: block;
+      width: .95rem;
+      height: .95rem;
     }
     .pp-close:hover,
     .pp-close:focus-visible { background: var(--yellow); }
@@ -731,19 +738,19 @@
   </main>
 
   <dialog id="pp2" class="pp" aria-label="PP2">
-    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-scatter" tabindex="-1" autofocus></div>
   </dialog>
 
   <dialog id="typoem" class="pp" aria-label="Typoem">
-    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-doc" tabindex="-1" autofocus>
       <img src="images/program-web.jpg" width="2000" height="2970" loading="lazy" alt="Typoem exhibition program">
     </div>
   </dialog>
 
   <dialog id="diary" class="pp" aria-label="Diary">
-    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-doc" tabindex="-1" autofocus>
       <img src="images/web/mays.jpg" width="2000" height="1691" loading="lazy" alt="">
       <img src="images/web/dalle.jpg" width="958" height="1438" style="--w: 78%" loading="lazy" alt="">
@@ -751,7 +758,7 @@
   </dialog>
 
   <dialog id="charts" class="pp" aria-label="Strength charts">
-    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-doc" tabindex="-1" autofocus>
       <img src="images/web/chart1.png" width="2000" height="1162" loading="lazy" alt="">
       <img src="images/web/chart2.png" width="2000" height="2043" style="--w: 78%" loading="lazy" alt="">
@@ -762,7 +769,7 @@
 
   <dialog id="shells" class="pp" aria-label="Shells">
     <button type="button" class="pp-flip" aria-pressed="false"><span lang="en">Flip</span><span lang="ko">뒤집기</span></button>
-    <button type="button" class="pp-close" aria-label="Close">×</button>
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-scatter" tabindex="-1" autofocus></div>
   </dialog>
 
