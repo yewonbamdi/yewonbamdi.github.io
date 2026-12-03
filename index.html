@@ -326,6 +326,24 @@
       outline: none;
     }
     .pp-doc img + img { margin-top: 2rem; }
+    .pp-info {
+      margin-bottom: 2rem;
+      text-align: left;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+    .pp-info h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .pp-info h3 + p:not(.by) { margin-top: 1.5rem; }
+    .pp-info .by {
+      margin: .1rem 0 1rem;
+      color: var(--ink-soft);
+    }
+    .pp-info p { margin: 0; }
     .pp-doc img {
       display: block;
       width: var(--w, 100%);
@@ -727,10 +745,10 @@
         <button type="button" class="pp-open" data-open="typoem" aria-haspopup="dialog" aria-label="Typoem">
           <img src="images/typoem.png" width="797" height="929" alt="">
         </button>
-        <button type="button" class="pp-open" data-open="diary" aria-haspopup="dialog" aria-label="Diary">
+        <button type="button" class="pp-open" data-open="diary" aria-haspopup="dialog" aria-label="MAI 2026">
           <img src="images/web/moleskine2.png" width="400" height="517" alt="">
         </button>
-        <button type="button" class="pp-open" data-open="charts" aria-haspopup="dialog" aria-label="Strength charts">
+        <button type="button" class="pp-open" data-open="charts" aria-haspopup="dialog" aria-label="Reinterpreting Diaries">
           <img src="images/web/moleskine1.png" width="400" height="512" alt="">
         </button>
         <button type="button" class="pp-open" data-open="shells" aria-haspopup="dialog" aria-label="Shells">
@@ -746,6 +764,7 @@
         <li><a href="http://www.dear-data.com/theproject" target="_blank" rel="noopener"><span>Dear Data</span></a></li>
         <li><a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-world" target="_blank" rel="noopener"><span>Data Humanism</span></a></li>
         <li><a href="https://www.goodreads.com/en/book/show/12609.The_Spirit_Catches_You_and_You_Fall_Down" target="_blank" rel="noopener"><span>The Spirit Catches You and You Fall Down</span></a></li>
+        <li><a href="https://www.apa.org/pubs/journals/releases/rev-rev0000317.pdf" target="_blank" rel="noopener"><span>Psychological Richness</span></a></li>
       </ul>
     </section>
 
@@ -767,17 +786,26 @@
     </div>
   </dialog>
 
-  <dialog id="diary" class="pp" aria-label="Diary">
+  <dialog id="diary" class="pp" aria-labelledby="mai-title">
     <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-doc" tabindex="-1" autofocus>
+      <div class="pp-info">
+        <h3 id="mai-title">MAI 2026</h3>
+        <p class="by"><i>thought by Claude, written by DALL∙E</i></p>
+        <p>MAI (May and AI) 2026 explores the collaborative potential of personal diaries and generative AI. Handwritten diaries from seven Mays (2019-2025) were transcribed and given to Claude, which generated 31 entries for a future May. Though fictional, the entries turned out too private to share, so in the images generated with DALL∙E for a class exhibition, every entry was made deliberately illegible.</p>
+      </div>
       <img src="images/web/mays.jpg" width="2000" height="1691" loading="lazy" alt="">
       <img src="images/web/dalle.jpg" width="958" height="1438" style="--w: 78%" loading="lazy" alt="">
     </div>
   </dialog>
 
-  <dialog id="charts" class="pp" aria-label="Strength charts">
+  <dialog id="charts" class="pp" aria-labelledby="strengths-title">
     <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-doc" tabindex="-1" autofocus>
+      <div class="pp-info">
+        <h3 id="strengths-title">Reinterpreting Diaries: Tracing Character Strengths via LLM Analysis</h3>
+        <p>Four years of daily diaries were reinterpreted through positive psychology’s character strengths framework, using an LLM for deductive coding to rank strengths and trace their evolution over time. The results show what diaries (as data) and LLMs (as interpreters) each bring to understanding character strengths and the self, and point to LLM-based reinterpretation of personal data as a tool for positive self-reflection.</p>
+      </div>
       <img src="images/web/chart1.png" width="2000" height="1162" loading="lazy" alt="">
       <img src="images/web/chart2.png" width="2000" height="2043" style="--w: 78%" loading="lazy" alt="">
       <img src="images/web/chart3.png" width="2000" height="1864" style="--w: 81%" loading="lazy" alt="">
