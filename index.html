@@ -208,7 +208,7 @@
     [href="#about"], #about { --c: var(--blue); }
     [href="#cabinet"], #cabinet { --c: var(--yellow); }
     [href="#favorites"], #favorites { --c: var(--green); }
-    [href="#bubbles"], #bubbles { --c: var(--lavender); }
+    [href="#bookmarks"], #bookmarks { --c: var(--lavender); }
     [href="#contact"], #contact { --c: var(--peach); }
 
     .hero {
@@ -256,7 +256,7 @@
       text-align: center;
     }
     .section:last-child {
-      min-height: calc(var(--vh) - var(--header-h) - var(--lang-h));
+      min-height: calc((var(--vh) - var(--header-h) - var(--lang-h)) / 2);
     }
     .section p {
       margin: 0 0 .6rem;
@@ -299,10 +299,13 @@
       color: var(--ink-soft);
     }
     .hint + .pp-icons { margin-top: 1.2rem; }
+    /* icons keep a fixed size and wrap onto more rows as the window narrows; the row may run a little wider than the text column */
     .pp-icons {
-      --gap: clamp(.8rem, 3vw, 2rem);
-      /* sized so all five icons fit one row: (section width − side padding − 4 gaps) ÷ 5 */
-      --icon: min(6.4rem, (min(100vw, 42rem) - 2rem - 4 * var(--gap)) / 5);
+      --icon: 6.4rem;
+      --gap: 1.8rem;
+      --row: min(100vw - 2rem, 56rem);
+      width: var(--row);
+      margin-inline: calc(50% - var(--row) / 2);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -480,6 +483,7 @@
     .pp-scatter .shell img { width: 100%; }
     .shell.turning { transform: rotateY(90deg); }
     @media (max-width: 30rem) {
+      .pp-icons { --icon: 4.6rem; --gap: 1rem; }
       .pp-doc { padding-inline: .8rem; }
       .pp-scatter { padding-inline: .8rem; gap: 2rem .6rem; }
       .pp-scatter img { width: min(100%, 4.2rem); }
@@ -662,8 +666,185 @@
       }
     }
 
+    .gallery {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 3.6rem clamp(1.4rem, 6%, 2.8rem) 3rem;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      grid-template-areas: "a c" "b c";
+      gap: 2.6rem 3rem;
+      align-items: center;
+      outline: none;
+    }
+    .frame {
+      position: relative;
+      margin: 0;
+      rotate: var(--r, 0deg);
+      translate: var(--x, 0) var(--y, 0);
+      transition: rotate .3s ease, scale .3s ease;
+    }
+    .frame:hover { rotate: 0deg; scale: 1.03; }
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fffdf8;
+    }
+    .f1 { grid-area: a; --y: .4rem; }
+    .f2 { grid-area: b; --x: 2%; }
+    .f3 { grid-area: c; --y: 1.2rem; }
+    /* every piece is a white-bordered print held up with washi tape; tape colour and placement vary */
+    .frame {
+      padding: .6rem;
+      background: #fff;
+      box-shadow: 0 .6rem 1.3rem rgb(74 67 65 / .22);
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      top: -.47rem;
+      left: 50%;
+      translate: -50% 0;
+      z-index: 1;
+      width: 3.07rem;
+      height: 1rem;
+      background: repeating-linear-gradient(90deg, var(--tape) 0 5.3px, var(--tape-light) 5.3px 8px);
+      box-shadow: 0 1px 2px rgb(74 67 65 / .12);
+    }
+    .f1 { --tape: rgb(253 228 154 / .92); --tape-light: rgb(255 245 214 / .92); }
+    .f2 { --tape: rgb(188 212 246 / .92); --tape-light: rgb(229 238 252 / .92); }
+    .f3 {
+      padding-bottom: 2.4rem;
+      --tape: rgb(247 191 212 / .9);
+      --tape-light: rgb(255 236 244 / .9);
+    }
+    @media (max-width: 36rem) {
+      .gallery {
+        grid-template-columns: 1fr;
+        grid-template-areas: "a" "b" "c";
+        gap: 2.4rem;
+      }
+      .f1, .f2 { width: 88%; --x: 0; --y: 0; }
+      .f1 { justify-self: start; }
+      .f2 { justify-self: end; }
+      .f3 { width: 62%; justify-self: center; --y: 0; }
+    }
+
+    .cake-view {
+      /* stand width; the cap keeps name + stars + cake + stand inside the pop-up's height */
+      --stand: min(16rem, 52vw, (min(80vh, 48rem) - 14rem) / 1.55);
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 3rem 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      outline: none;
+    }
+    .cake-view > :first-child { margin-top: auto; }
+    .cake-view > :last-child { margin-bottom: auto; }
+    .cake-desc {
+      margin: 0 0 1.6rem;
+      font-size: .9rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      text-wrap: balance;
+    }
+    .nowrap { white-space: nowrap; }
+    .cake-name {
+      margin: 0;
+      font-family: var(--hand);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .cake-stars {
+      display: flex;
+      gap: .2rem;
+      margin: .35rem 0 1rem;
+    }
+    .cake-stars svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+    .cake-stars path {
+      fill: #fff;
+      stroke: var(--ink);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+    .cake-stars .on path { fill: #f9cf4a; }
+    .cake-stars .half path { fill: url(#half-star); }
+    .cake-stage {
+      display: flex;
+      align-items: center;
+      gap: clamp(.4rem, 3vw, 1.5rem);
+    }
+    .cake-stand {
+      width: var(--stand);
+      margin: 0;
+    }
+    /* tall enough for the tallest cake plus its label, so the stand never jumps; the label rides just above each cake */
+    .cake-slot {
+      position: relative;
+      z-index: 1;
+      height: calc(var(--stand) * 1.16 + 5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .cake-slot img {
+      flex: none;
+      width: 72%;
+      height: auto;
+      max-height: calc(var(--stand) * 1.16);
+      object-fit: contain;
+      object-position: bottom;
+    }
+    .stand-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: calc(var(--stand) * -.05);
+    }
+    .cake-nav {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--pink);
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .2s ease;
+    }
+    .cake-nav:hover,
+    .cake-nav:focus-visible { transform: scale(1.08); }
+    .cake-nav:focus-visible {
+      outline: 2px dashed var(--ink-soft);
+      outline-offset: 3px;
+    }
+    .cake-nav svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .frame,
+      .cake-nav,
       .menu a::before,
       .lang-switch button::before,
       .links a span,
@@ -686,7 +867,7 @@
       <a href="#about">About</a>
       <a href="#favorites">Favorites</a>
       <a href="#cabinet">Cabinet</a>
-      <a href="#bubbles">Bubbles</a>
+      <a href="#bookmarks">Bookmarks</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -762,17 +943,23 @@
         <button type="button" class="pp-open" data-open="shells" aria-haspopup="dialog" aria-label="Shells">
           <img src="images/shells/icon.webp" width="400" height="318" alt="">
         </button>
+        <button type="button" class="pp-open" data-open="cakes" aria-haspopup="dialog" aria-label="Sungsimdang cakes">
+          <img src="images/sungsimdang/web/icon.webp" width="309" height="400" alt="">
+        </button>
+        <button type="button" class="pp-open" data-open="portraits" aria-haspopup="dialog" aria-label="Portraits">
+          <img src="images/portraits/web/icon.webp" width="400" height="307" alt="">
+        </button>
       </div>
     </section>
 
-    <section id="bubbles" class="section">
-      <h2 class="title">Bubbles</h2>
+    <section id="bookmarks" class="section">
+      <h2 class="title">Bookmarks</h2>
       <ul class="inspo">
         <li><a href="https://giorgialupi.com" target="_blank" rel="noopener"><span>Giorgia Lupi</span></a></li>
         <li><a href="http://www.dear-data.com/theproject" target="_blank" rel="noopener"><span>Dear Data</span></a></li>
         <li><a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-world" target="_blank" rel="noopener"><span>Data Humanism</span></a></li>
         <li><a href="https://www.goodreads.com/en/book/show/12609.The_Spirit_Catches_You_and_You_Fall_Down" target="_blank" rel="noopener"><span>The Spirit Catches You and You Fall Down</span></a></li>
-        <li><a href="https://www.apa.org/pubs/journals/releases/rev-rev0000317.pdf" target="_blank" rel="noopener"><span>Psychological Richness</span></a></li>
+        <li><a href="https://doi.org/10.1037/rev0000317" target="_blank" rel="noopener"><span>Psychological Richness</span></a></li>
       </ul>
     </section>
 
@@ -825,6 +1012,40 @@
     <button type="button" class="pp-flip" aria-pressed="false"><span lang="en">Flip</span><span lang="ko">뒤집기</span></button>
     <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="pp-scatter" tabindex="-1" autofocus></div>
+  </dialog>
+
+  <dialog id="cakes" class="pp" aria-label="Sungsimdang cakes">
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="cake-view" tabindex="-1" autofocus>
+      <p class="cake-desc">전 성심당세권자의 시루 도장깨기 기록 🍰 <span class="nowrap">(일반 케이크 제외)</span></p>
+      <div class="cake-stage">
+        <button type="button" class="cake-nav" data-step="-1" aria-label="Previous cake"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <figure class="cake-stand">
+          <div class="cake-slot">
+            <h3 class="cake-name" aria-live="polite"></h3>
+            <div class="cake-stars" role="img"></div>
+            <img alt="">
+          </div>
+          <svg class="stand-art" viewBox="0 0 260 96" aria-hidden="true" fill="#f7bfd4" stroke="#4a4341" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M86 80l2 6q42 13 84 0l2-6"/>
+            <ellipse cx="130" cy="80" rx="44" ry="8" fill="#fde3ec"/>
+            <path d="M113 30q9 9 7 51h20q-2-42 7-51z"/>
+            <path d="M8 16l4 7q118 27 236 0l4-7"/>
+            <ellipse cx="130" cy="16" rx="122" ry="12" fill="#fde3ec"/>
+          </svg>
+        </figure>
+        <button type="button" class="cake-nav" data-step="1" aria-label="Next cake"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="portraits" class="pp" aria-label="Portraits">
+    <button type="button" class="pp-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="gallery" tabindex="-1" autofocus>
+      <figure class="frame f1"><img src="images/portraits/web/1.webp" width="1200" height="838" loading="lazy" alt="Caricature of a couple in front of a red heart"></figure>
+      <figure class="frame f2"><img src="images/portraits/web/2.webp" width="1200" height="838" loading="lazy" alt="Wedding caricature of a couple in front of a pink heart"></figure>
+      <figure class="frame f3"><img src="images/portraits/web/3.webp" width="838" height="1200" loading="lazy" alt="Caricature of a runner on a path dotted with snacks"></figure>
+    </div>
   </dialog>
 
   <script>
@@ -907,11 +1128,64 @@
       });
     });
 
-    const fillers = new Map([[pp, fillPP], [shells, fillShells]]);
+    const cakeDialog = document.getElementById('cakes');
+    const cakeImg = cakeDialog.querySelector('.cake-slot img');
+    const cakeName = cakeDialog.querySelector('.cake-name');
+    const cakeStars = cakeDialog.querySelector('.cake-stars');
+    const CAKES = [
+      ['chestnut', '알밤시루', 4],
+      ['strawberry', '딸기시루', 5],
+      ['fruit', '과일시루', 4],
+      ['mango', '망고시루', 4],
+      ['fig', '무화과시루', 4],
+      ['tangerine', '생귤시루', 2.5],
+      ['shinemelon', '샤인멜론시루', 2],
+    ];
+    const cakeSrc = file => `images/sungsimdang/web/${file}.webp`;
+    // fill: 1 full, 0.5 left half, 0 empty
+    const star = fill => `<svg viewBox="0 0 24 24" aria-hidden="true"${fill === 1 ? ' class="on"' : fill ? ' class="half"' : ''}>${fill === .5 ? '<defs><linearGradient id="half-star"><stop offset=".5" stop-color="#f9cf4a"/><stop offset=".5" stop-color="#fff"/></linearGradient></defs>' : ''}<path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.12L12 16.9l-5.5 2.87 1.05-6.12L3.1 9.3l6.15-.9z"/></svg>`;
+    let cakeIndex = 0;
+    const showCake = (index, dir = 0) => {
+      cakeIndex = (index + CAKES.length) % CAKES.length;
+      const [file, name, rating] = CAKES[cakeIndex];
+      cakeImg.src = cakeSrc(file);
+      cakeImg.alt = name;
+      cakeName.textContent = name;
+      cakeStars.innerHTML = [1, 2, 3, 4, 5].map(k => star(Math.min(1, Math.max(0, rating - k + 1)))).join('');
+      cakeStars.setAttribute('aria-label', `${rating} out of 5 stars`);
+      if (dir && !reduceMotion.matches) {
+        cakeImg.animate([{ opacity: 0, transform: `translateX(${dir * 1.5}rem)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      }
+    };
+    const fillCakes = () => {
+      showCake(0);
+      CAKES.forEach(([file]) => { new Image().src = cakeSrc(file); });
+    };
+    cakeDialog.querySelectorAll('.cake-nav').forEach(button => button.addEventListener('click', () => {
+      const step = Number(button.dataset.step);
+      showCake(cakeIndex + step, step);
+    }));
+    cakeDialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') showCake(cakeIndex - 1, -1);
+      if (e.key === 'ArrowRight') showCake(cakeIndex + 1, 1);
+    });
+    let swipeX = null;
+    const stage = cakeDialog.querySelector('.cake-stage');
+    stage.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      if (swipeX === null) return;
+      const dx = e.changedTouches[0].clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 40) showCake(cakeIndex - Math.sign(dx), -Math.sign(dx));
+    });
+
+    const fillers = new Map([[pp, fillPP], [shells, fillShells], [cakeDialog, fillCakes]]);
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
       const dialog = document.getElementById(button.dataset.open);
-      const body = dialog.querySelector('[autofocus]');
-      if (fillers.has(dialog) && !body.children.length) fillers.get(dialog)();
+      if (fillers.has(dialog) && !dialog.dataset.filled) {
+        fillers.get(dialog)();
+        dialog.dataset.filled = 'true';
+      }
       dialog.showModal();
       dialog.querySelector('[autofocus]').scrollTop = 0;
     }));
